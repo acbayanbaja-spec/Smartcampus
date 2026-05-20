@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // NEVER use `allow read, write: if false` for development — it blocks the entire app.
+    // Signed-in users can read/write all documents (good for campus lab / MVP).
+    // Before production: split by collection and role (students vs teachers vs admin).
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
